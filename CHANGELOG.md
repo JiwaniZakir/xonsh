@@ -1,5 +1,74 @@
 # Xonsh Change Log
 
+## [0.23.0](https://github.com/xonsh/xonsh/compare/0.22.8...0.23.0) (2026-04-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **Completer:** Order completions by both prefix and substring matches and sort by substring position. Remove `$CASE_SENSITIVE_COMPLETIONS`. ([#6125](https://github.com/xonsh/xonsh/issues/6125))
+* Processes: Major improvements to core logic for threads, pipes, file descriptors, and process output management across all platforms. ([#6159](https://github.com/xonsh/xonsh/issues/6159))
+* Windows/WSL Performance with Commands Cache: Improved execution performance and prompt highlighting ([#6183](https://github.com/xonsh/xonsh/issues/6183))
+* Windows Executor: Fixed executing the scripts and binary files ([#6180](https://github.com/xonsh/xonsh/issues/6180))
+* Parser: First version with support of PEP701 f-strings ([#6202](https://github.com/xonsh/xonsh/issues/6202))
+* Performance: Compile xsh xontribs and imports ([#6167](https://github.com/xonsh/xonsh/issues/6167))
+
+### Features
+
+* Added support for subprocess substitution in the middle of a string e.g. `echo prefix_$(whoami)_suffix` or `echo path/$([@lines](https://github.com/lines) echo '1\n2').suffix` ([#6166](https://github.com/xonsh/xonsh/issues/6166)) ([a229266](https://github.com/xonsh/xonsh/commit/a229266172dbf8afe9b9bfb266a0ccc1f8cf5fc0))
+* Command Decorators: Added `[@path](https://github.com/path)`, `[@paths](https://github.com/paths)`, `[@error](https://github.com/error)_raise`, `[@error](https://github.com/error)_ignore` ([#6212](https://github.com/xonsh/xonsh/issues/6212)) ([4bc6aac](https://github.com/xonsh/xonsh/commit/4bc6aac4166836b28e153cdfcc833a1ec13cffdf))
+* **Completer:** Order completions by both prefix and substring matches and sort by substring position. Remove `$CASE_SENSITIVE_COMPLETIONS`. ([#6125](https://github.com/xonsh/xonsh/issues/6125)) ([dd0ce53](https://github.com/xonsh/xonsh/commit/dd0ce53d9ad9e4145505663e039f21841562daba))
+* Parser: First version with support of PEP701 f-strings ([#6202](https://github.com/xonsh/xonsh/issues/6202)) ([0330a48](https://github.com/xonsh/xonsh/commit/0330a487de414dfaa0fa1cfd9e37494a6b7706a3))
+* Performance: Compile xsh xontribs and imports ([#6167](https://github.com/xonsh/xonsh/issues/6167)) ([bdb871b](https://github.com/xonsh/xonsh/commit/bdb871b0ef40d7a0253b5023daed6773ed4de177))
+* Prompt-toolkit: Added `Tab`/`Shift-Tab` to (de)indent selected lines. Added `Shift+Enter` to start next line. ([#6213](https://github.com/xonsh/xonsh/issues/6213)) ([fabb178](https://github.com/xonsh/xonsh/commit/fabb178c113a602fbe53a8d8fd83e9320c739780))
+* Windows/WSL Performance with Commands Cache: Improved execution performance and prompt highlighting ([#6183](https://github.com/xonsh/xonsh/issues/6183)) ([2835fa6](https://github.com/xonsh/xonsh/commit/2835fa6e55fcb7757ff60468fcb417e0cead645e))
+* **Windows:** Added installation script and instructions to the xonsh installation guide ([#6196](https://github.com/xonsh/xonsh/issues/6196)) ([8449aae](https://github.com/xonsh/xonsh/commit/8449aaedb715badc635ead96afb4a83d66d5b8ca))
+* **Xontrib:** Show xontrib description in `xontrib list` output ([#6181](https://github.com/xonsh/xonsh/issues/6181)) ([04c03e7](https://github.com/xonsh/xonsh/commit/04c03e783bb3e04c4fb8a422b69c19f04333356f))
+
+
+### Fixes
+
+* **Builtins:** `xcontext` is working on Windows without exception ([#6199](https://github.com/xonsh/xonsh/issues/6199)) ([2652dc7](https://github.com/xonsh/xonsh/commit/2652dc7b278a48c284b7ab7fd3f4e7e1c0aa4380))
+* **Callable aliases:** Added exception with workaround in case of using explicit unthreadable callable alias in pipe ([#6165](https://github.com/xonsh/xonsh/issues/6165)) ([643d630](https://github.com/xonsh/xonsh/commit/643d630d0fb1519ab70ab216044b0962cd2d5fc7))
+* Docs Refactoring: Fixed envvars page and updated the main page ([#6214](https://github.com/xonsh/xonsh/issues/6214)) ([7f1003e](https://github.com/xonsh/xonsh/commit/7f1003e0ec570646ca2bd7347a69adf3207720b3))
+* Env: Fix empty path in PATH ([#6169](https://github.com/xonsh/xonsh/issues/6169)) ([ebf58b5](https://github.com/xonsh/xonsh/commit/ebf58b5cf797300e3a5bffd022b7f670ec7434cf))
+* Env: Fix EnvPath (e.g. PATH) mirroring to `os.environ` in case of update and `UPDATE_OS_ENVIRON=True` ([#6171](https://github.com/xonsh/xonsh/issues/6171)) ([112514a](https://github.com/xonsh/xonsh/commit/112514a09bd508807790f04f8953e287f16d9791))
+* **Env:** Detype and detype_all now in sync ([#6195](https://github.com/xonsh/xonsh/issues/6195)) ([c50f443](https://github.com/xonsh/xonsh/commit/c50f443cfb6175f72d28d1b2ce0852ca02f6186b))
+* **exec:** Fix `exec` alias to prevent issues with recursive calls and ENOEXEC processing ([#6198](https://github.com/xonsh/xonsh/issues/6198)) ([a737061](https://github.com/xonsh/xonsh/commit/a737061adb7c5ef8412de6370ff4313cc539546f))
+* Fixed `TERM environment variable not set` in `xonsh --no-env` ([#6220](https://github.com/xonsh/xonsh/issues/6220)) ([6f07665](https://github.com/xonsh/xonsh/commit/6f07665fd23a0796c587032fe95435d2771cb0d0))
+* Fixed RESET in XONSH_STDERR_POSTFIX to colorize stderr properly ([#6218](https://github.com/xonsh/xonsh/issues/6218)) ([b044dbe](https://github.com/xonsh/xonsh/commit/b044dbe5a4d1a831b8862889e08532735cc2fd83))
+* **import:** Fixed CPython sys_path_init requrement to have current directory in sys path for executed script ([#6219](https://github.com/xonsh/xonsh/issues/6219)) ([0d3892e](https://github.com/xonsh/xonsh/commit/0d3892e0173a156b6c24dc01b7f44cbee20f82ff))
+* **install:** update mamba git+extras install docs and script ([#6151](https://github.com/xonsh/xonsh/issues/6151)) ([c7d393f](https://github.com/xonsh/xonsh/commit/c7d393fa7fd68b9157c5298c289d8a02912be280))
+* **Mac:** Fix `xonsh.platforms.sysctlbyname` returns bytes instead of string when return_str=True ([#6190](https://github.com/xonsh/xonsh/issues/6190)) ([e5a31f7](https://github.com/xonsh/xonsh/commit/e5a31f7eaa09fbf9116a006ff0b5a82193163436)), closes [#6189](https://github.com/xonsh/xonsh/issues/6189)
+* Parser: fix regress with parsing `a#b;c` ([#6168](https://github.com/xonsh/xonsh/issues/6168)) ([fb1be47](https://github.com/xonsh/xonsh/commit/fb1be479875b7b0401bfba247b6db4160312839a))
+* **Parser:** Fix loop on `\ ` sequence ([#6194](https://github.com/xonsh/xonsh/issues/6194)) ([1658c53](https://github.com/xonsh/xonsh/commit/1658c537b34b90287f684ef9dd99bf978585ecda))
+* **Parser:** Fix parsing path with num in case `cd /tmp/123 && ...` ([#6193](https://github.com/xonsh/xonsh/issues/6193)) ([4529265](https://github.com/xonsh/xonsh/commit/45292652a67531197bfb422ec30fe0c8557780be))
+* **parser:** FIxed ValueError error in typed inline env variables e.g. `$QWE=False xonsh --no-rc` ([#6221](https://github.com/xonsh/xonsh/issues/6221)) ([2330498](https://github.com/xonsh/xonsh/commit/23304980c6fcf8a4a50926bb1e08cca5456074d6))
+* **Performance:** Reduce expensive operations around getting VCS branch on every prompt ([#6184](https://github.com/xonsh/xonsh/issues/6184)) ([9efb585](https://github.com/xonsh/xonsh/commit/9efb585f591e2402c5f3f3374567a430eb907123))
+* **Performance:** Reduced startup time for non-interactive running by ptk shape lazy loading ([#6185](https://github.com/xonsh/xonsh/issues/6185)) ([ff6fd71](https://github.com/xonsh/xonsh/commit/ff6fd7115ca442b5bda0ccfa18bd780bec4fedcf))
+* Processes: Major improvements to core logic for threads, pipes, file descriptors, and process output management across all platforms. ([#6159](https://github.com/xonsh/xonsh/issues/6159)) ([273d7b3](https://github.com/xonsh/xonsh/commit/273d7b363092122ec7c42c8ed7fa8b143b28760f))
+* **prompt-toolkit:** Restore terminal state after using captured subprocess in key bindings ([#6182](https://github.com/xonsh/xonsh/issues/6182)) ([6ecc8fd](https://github.com/xonsh/xonsh/commit/6ecc8fdc27583c0d9e3fbb8a205a1ee66ca04387))
+* **prompt-toolkit:** Support retry on EINTR (errno 4) in ptk. Fixed exceptions when xonsh run as a child process. ([#6192](https://github.com/xonsh/xonsh/issues/6192)) ([2ffd785](https://github.com/xonsh/xonsh/commit/2ffd78535a8f98e87673fe45c058a54c848f4eca))
+* **Readline:** Fix the case when output disappears in case of no new line character ([#6177](https://github.com/xonsh/xonsh/issues/6177)) ([78ad7de](https://github.com/xonsh/xonsh/commit/78ad7de787fc1aa3a8d0b752003ae4abb8108b81))
+* **Refactor:** Fixed small issues in code ([#6191](https://github.com/xonsh/xonsh/issues/6191)) ([463c387](https://github.com/xonsh/xonsh/commit/463c387b1fa353b1d2c47c15d68fe39cfefd946f))
+* **Tests:** Added strict check of using `python -m pytest` instead of `pytest`. ([#6173](https://github.com/xonsh/xonsh/issues/6173)) ([6ad6ae9](https://github.com/xonsh/xonsh/commit/6ad6ae92448c9dd9c6338a8397077f8366eaf932))
+* **Tests:** Fix unwanted output and exceptions from tests ([#6178](https://github.com/xonsh/xonsh/issues/6178)) ([322f1ca](https://github.com/xonsh/xonsh/commit/322f1ca6f44914ba2de946df1d31e969cce08431))
+* Windows Completer: Fixed raw paths completion ([#6179](https://github.com/xonsh/xonsh/issues/6179)) ([3eb150c](https://github.com/xonsh/xonsh/commit/3eb150c71e5682b89e0d4453c127bb28542aa0ae))
+* Windows Executor: Fixed executing the scripts and binary files ([#6180](https://github.com/xonsh/xonsh/issues/6180)) ([dae6fd4](https://github.com/xonsh/xonsh/commit/dae6fd49b7e11f83374a56eeeb32a139ee8bf887))
+* Windows: fix unstable tests ([#6163](https://github.com/xonsh/xonsh/issues/6163)) ([d3b22b9](https://github.com/xonsh/xonsh/commit/d3b22b91f53709089b747f3aa0c833651fb0bd45))
+* **Windows:** Fixed CDLL exception in MSYS2 when running xonsh ([#6176](https://github.com/xonsh/xonsh/issues/6176)) ([e8427b8](https://github.com/xonsh/xonsh/commit/e8427b8da3bd1449e5a6e687f9c8634e8685c6f3))
+
+
+### Documentation
+
+* Add Ctrl+c ([8be8919](https://github.com/xonsh/xonsh/commit/8be891971a2359754575a0154eb6f63d33fbe922))
+* contributor ([960a0ac](https://github.com/xonsh/xonsh/commit/960a0ac1e4fda1f975cbe5b1a109ac0abfdcf9c1))
+
+
+### Chores
+
+* Added uncommitted change from 6159 ([#6210](https://github.com/xonsh/xonsh/issues/6210)) ([e64c597](https://github.com/xonsh/xonsh/commit/e64c5979d3eec6ac3abbce345dd3f2d10296f04f))
+* Revert unreleased PATHEXT implicit behavior ([#6208](https://github.com/xonsh/xonsh/issues/6208)) ([57f0b31](https://github.com/xonsh/xonsh/commit/57f0b318d838c281601dfb225bd3e98e2849d485))
+
 ## [0.22.8](https://github.com/xonsh/xonsh/compare/0.22.7...0.22.8) (2026-03-17)
 
 
